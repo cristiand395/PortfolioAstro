@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import Experience from "@components/Experience.astro";
 import Hero from "@components/Hero.astro";
 import Metodo from "@components/Metodo.astro";
+import Services from "@components/Services.astro";
 import StarCard from "@components/StarCard.astro";
 import { geti18n } from "@i18n/index";
 
@@ -23,6 +24,7 @@ const cards = (await getCollection("estrellas"))
   <main>
     <Hero />
     <Metodo />
+    <Services />
 
     <section id="que-hago" class="mx-auto w-full max-w-6xl px-4 pt-24 md:px-16">
       <p class="mb-3 font-mono text-sm text-muted">{i18n.WHAT.EYEBROW}</p>

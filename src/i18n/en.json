@@ -1,8 +1,9 @@
 {
   "SEO_TITLE": "Cristian Davila · Agentic AI Architect",
-  "SEO_DESCRIPTION": "What breaks, fixed. What is new, done right. Agents, integrations and MCP servers with a measurable method.",
+  "SEO_DESCRIPTION": "Websites, online stores, automation and AI for businesses, at a fixed price. Agents, integrations and MCP servers with a measurable method.",
   "MENU": {
     "METHOD": "Method",
+    "SERVICES": "Services",
     "WHAT": "What I do",
     "EXPERIENCE": "Experience",
     "CONTACT": "Contact"
@@ -103,5 +104,85 @@
   "EXPERIENCE_MONTHS": {
     "one": "{n} month",
     "other": "{n} months"
+  },
+  "AVAILABLE": "Available for projects",
+  "CTA": {
+    "PRIMARY": "Get a quote",
+    "SECONDARY": "See services"
+  },
+  "SERVICES": {
+    "EYEBROW": "services",
+    "TITLE": "Fixed price, no surprises",
+    "INTRO": "For businesses in Castellón (Spain) and remotely. You know what you pay and what you get before we start.",
+    "NOTE": "Prices exclude VAT. Final quote in writing, after a first meeting.",
+    "CTA": "I want this",
+    "ITEMS": [
+      {
+        "ID": "web",
+        "TITLE": "Website or online store",
+        "PRICE": "from €900",
+        "PERIOD": "",
+        "TEXT": "From idea to live: design, copy, domain, professional email and Google Business.",
+        "POINTS": [
+          "Website up to 5 pages or online store (from €1,800)",
+          "Fast, mobile-ready and ready for Google",
+          "I show you how to edit it yourself"
+        ]
+      },
+      {
+        "ID": "ia",
+        "TITLE": "Automation and AI",
+        "PRICE": "from €600",
+        "PERIOD": "",
+        "TEXT": "I remove repetitive work: I connect your tools and build AI assistants that work with your data.",
+        "POINTS": [
+          "Email, spreadsheets, store and invoicing connected",
+          "AI assistants with MCP, with permissions and control",
+          "A number to measure the time saved"
+        ]
+      },
+      {
+        "ID": "mantenimiento",
+        "TITLE": "Maintenance",
+        "PRICE": "€49",
+        "PERIOD": "/month",
+        "TEXT": "Your website up to date and monitored, without having to remember anything.",
+        "POINTS": [
+          "Updates, backups and security",
+          "Small changes included every month",
+          "Automatic monthly report"
+        ]
+      },
+      {
+        "ID": "auditoria",
+        "TITLE": "Remote audit",
+        "PRICE": "€350",
+        "PERIOD": "",
+        "TEXT": "I review your website or system and tell you what is wrong and what to fix first.",
+        "POINTS": [
+          "Performance, security, SEO and accessibility",
+          "Report with priorities and a quote",
+          "Within a week, no meetings"
+        ]
+      }
+    ],
+    "HOW_TITLE": "How I work",
+    "HOW": [
+      "One kickoff meeting, in person in Castellón or by video call.",
+      "Fixed price in writing, with delivery dates.",
+      "Paid in stages: 40% to start, 40% halfway and 20% on delivery.",
+      "Follow-up by email and deliverables; no surprise calls."
+    ]
+  },
+  "FORM": {
+    "TITLE": "Tell me about your project",
+    "NAME": "Your name",
+    "BUSINESS": "Your business (optional)",
+    "SERVICE": "What you need",
+    "OTHER": "Something else",
+    "MESSAGE": "What you want to achieve",
+    "SUBMIT": "Send by email",
+    "HINT": "Your email app will open with the message ready. I reply within 2 or 3 days.",
+    "SUBJECT": "Project from cristiandavila.dev"
   }
 }

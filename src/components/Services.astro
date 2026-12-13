@@ -1,0 +1,88 @@
+---
+import { EMAIL } from '../config';
+import { geti18n } from '@i18n/index';
+const i18n = geti18n({ currentLocale: Astro.currentLocale });
+const s = i18n.SERVICES;
+// Cada paquete lleva al formulario con el servicio ya elegido.
+---
+
+<section id="servicios" class="mx-auto w-full max-w-6xl px-4 pt-24 md:px-16">
+  <p class="mb-3 font-mono text-sm text-muted">{s.EYEBROW}</p>
+  <h2 class="mb-4 text-4xl font-black tracking-[-0.03em] md:text-5xl">
+    {s.TITLE}
+  </h2>
+  <p class="mb-10 max-w-2xl text-lg leading-relaxed text-muted">{s.INTRO}</p>
+
+  <ul class="grid gap-6 md:grid-cols-2">
+    {s.ITEMS.map((item) => (
+      <li>
+        <article class="flex h-full flex-col gap-4 rounded-2xl border-4 border-ink bg-white p-7">
+          <h3 class="text-2xl font-black tracking-[-0.02em]">{item.TITLE}</h3>
+          <p class="font-mono text-3xl font-extrabold">
+            {item.PRICE}
+            {item.PERIOD && (
+              <span class="text-base text-muted">{item.PERIOD}</span>
+            )}
+          </p>
+          <p class="leading-relaxed text-muted">{item.TEXT}</p>
+          <ul class="flex flex-col gap-2">
+            {item.POINTS.map((point) => (
+              <li class="flex gap-2 leading-snug">
+                <span
+                  class="font-mono font-extrabold text-plus"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={`#contacto`}
+            data-service={item.ID}
+            class="mt-auto self-start rounded-full bg-ink px-5 py-3 font-bold text-white transition hover:bg-ember"
+          >
+            {s.CTA} →
+          </a>
+        </article>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-10 grid gap-6 rounded-2xl border-4 border-dashed border-rail p-7 md:grid-cols-[1fr_2fr]">
+    <h3 class="text-2xl font-black tracking-[-0.02em]">{s.HOW_TITLE}</h3>
+    <ol class="grid gap-3 sm:grid-cols-2">
+      {s.HOW.map((line, i) => (
+        <li class="flex gap-3 leading-snug">
+          <span class="font-mono text-sm text-ember">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          {line}
+        </li>
+      ))}
+    </ol>
+  </div>
+  <p class="mt-4 font-mono text-sm text-muted">
+    {s.NOTE}{' '}
+    <a
+      class="underline decoration-ember decoration-2 underline-offset-4"
+      href={`mailto:${EMAIL}`}
+    >
+      {EMAIL}
+    </a>
+  </p>
+</section>
+
+<script>
+  // «Lo quiero» deja elegido ese servicio en el formulario de contacto.
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-service]')
+    .forEach((link) =>
+      link.addEventListener('click', () => {
+        const select =
+          document.querySelector<HTMLSelectElement>('#form-servicio');
+        if (select && link.dataset.service) select.value = link.dataset.service;
+      }),
+    );
+</script>
