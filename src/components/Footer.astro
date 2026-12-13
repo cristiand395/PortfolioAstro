@@ -1,52 +1,31 @@
 ---
-import GitHubIcon from '@components/icons/GitHub.astro';
-import LinkedInIcon from '@components/icons/LinkedIn.astro';
-import MailIcon from '@components/icons/Mail.astro';
-import { EMAIL } from '../config';
-import { geti18n } from '@i18n/index';
+import GitHubIcon from "@components/icons/GitHub.astro";
+import LinkedInIcon from "@components/icons/LinkedIn.astro";
+import MailIcon from "@components/icons/Mail.astro";
+import { geti18n } from "@i18n/index";
 const { currentLocale } = Astro;
 const i18n = geti18n({ currentLocale });
-const f = i18n.FORM;
 const links = [
-  { href: `mailto:${EMAIL}`, label: EMAIL, Icon: MailIcon },
-  {
-    href: 'https://www.linkedin.com/in/cristiand395/',
-    label: 'LinkedIn',
-    Icon: LinkedInIcon,
-  },
-  {
-    href: 'https://github.com/cristiand395',
-    label: 'GitHub',
-    Icon: GitHubIcon,
-  },
+  { href: "https://github.com/cristiand395", label: "GitHub", Icon: GitHubIcon },
+  { href: "https://www.linkedin.com/in/cristiand395/", label: "LinkedIn", Icon: LinkedInIcon },
+  { href: "mailto:hola@cristiandavila.dev", label: i18n.CONTACT.MAIL, Icon: MailIcon },
 ];
-const field =
-  'w-full rounded-xl border-2 border-white/40 bg-white/5 px-4 py-3 text-white placeholder:text-white/50 focus:border-ember';
 ---
 
 <!-- Cierre con la paleta invertida, como la última slide de la serie: «a partir de ahora». -->
 <footer id="contacto" class="bg-ink px-4 pt-20 pb-32 text-white md:px-16">
-  <div class="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-2">
-    <div>
-      <p class="mb-4 font-mono text-sm text-[#aab3c8]">
-        {i18n.CONTACT.EYEBROW}
-      </p>
-      <h2 class="mb-6 text-4xl leading-tight font-black tracking-[-0.03em] md:text-6xl">
-        {i18n.CONTACT.TITLE} <span class="hl">{i18n.CONTACT.HIGHLIGHT}</span>
-      </h2>
-      <p class="mb-8 flex items-center gap-2 font-mono text-sm text-[#aab3c8]">
-        <span
-          class="size-2.5 rounded-full bg-plus ring-4 ring-plus/30"
-          aria-hidden="true"
-        ></span>
-        {i18n.AVAILABLE}
-      </p>
-      <ul class="flex flex-wrap gap-3">
-        {links.map(({ href, label, Icon }) => (
+  <div class="mx-auto w-full max-w-6xl">
+    <p class="mb-4 font-mono text-sm text-[#aab3c8]">{i18n.CONTACT.EYEBROW}</p>
+    <h2 class="mb-10 text-4xl leading-tight font-black tracking-[-0.03em] md:text-6xl">
+      {i18n.CONTACT.TITLE} <span class="hl">{i18n.CONTACT.HIGHLIGHT}</span>
+    </h2>
+    <ul class="flex flex-wrap gap-3">
+      {
+        links.map(({ href, label, Icon }) => (
           <li>
             <a
               href={href}
-              target={href.startsWith('http') ? '_blank' : undefined}
+              target={href.startsWith("http") ? "_blank" : undefined}
               rel="noopener noreferrer"
               class="flex h-12 items-center gap-2 rounded-full border-2 border-white px-5 font-mono text-sm transition hover:bg-white hover:text-ink"
             >
@@ -54,72 +33,8 @@ const field =
               {label}
             </a>
           </li>
-        ))}
-      </ul>
-    </div>
-
-    <!-- Sin servidor: el formulario prepara el correo y lo abre en el programa del visitante. -->
-    <form
-      id="form-contacto"
-      class="flex flex-col gap-4"
-      data-email={EMAIL}
-      data-subject={f.SUBJECT}
-    >
-      <h3 class="text-2xl font-black tracking-[-0.02em]">{f.TITLE}</h3>
-      <div class="grid gap-4 sm:grid-cols-2">
-        <label class="flex flex-col gap-1 text-sm">
-          {f.NAME}
-          <input name="nombre" required autocomplete="name" class={field} />
-        </label>
-        <label class="flex flex-col gap-1 text-sm">
-          {f.BUSINESS}
-          <input name="negocio" autocomplete="organization" class={field} />
-        </label>
-      </div>
-      <label class="flex flex-col gap-1 text-sm">
-        {f.SERVICE}
-        <select
-          id="form-servicio"
-          name="servicio"
-          class={`${field} [&>option]:text-ink`}
-        >
-          {i18n.SERVICES.ITEMS.map((item) => (
-            <option value={item.ID}>{item.TITLE}</option>
-          ))}
-          <option value="otro">{f.OTHER}</option>
-        </select>
-      </label>
-      <label class="flex flex-col gap-1 text-sm">
-        {f.MESSAGE}
-        <textarea name="mensaje" rows="4" required class={field}></textarea>
-      </label>
-      <button
-        type="submit"
-        class="self-start rounded-full bg-ember px-6 py-3 font-bold text-white transition hover:bg-white hover:text-ink"
-      >
-        {f.SUBMIT} →
-      </button>
-      <p class="font-mono text-xs text-[#aab3c8]">{f.HINT}</p>
-    </form>
+        ))
+      }
+    </ul>
   </div>
 </footer>
-
-<script>
-  const form = document.querySelector<HTMLFormElement>('#form-contacto');
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const select = form.querySelector<HTMLSelectElement>('select');
-    const servicio = select?.selectedOptions[0]?.text ?? '';
-    const negocio = String(data.get('negocio') ?? '').trim();
-    const body = [
-      data.get('mensaje'),
-      '',
-      '—',
-      `${data.get('nombre')}${negocio ? ` · ${negocio}` : ''}`,
-      servicio,
-    ].join('\n');
-    const subject = `${form.dataset.subject} · ${servicio}`;
-    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-</script>

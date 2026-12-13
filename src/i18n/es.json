@@ -1,9 +1,8 @@
 {
   "SEO_TITLE": "Cristian Davila · Arquitecto de IA agéntica",
-  "SEO_DESCRIPTION": "Webs, tiendas online, automatización e IA para negocios de Castellón, con precio cerrado. Agentes, integraciones y servidores MCP con un método medible.",
+  "SEO_DESCRIPTION": "Lo que falla, resuelto. Lo nuevo, bien hecho. Agentes, integraciones y servidores MCP con un método medible.",
   "MENU": {
     "METHOD": "Método",
-    "SERVICES": "Servicios",
     "WHAT": "Qué hago",
     "EXPERIENCE": "Experiencia",
     "CONTACT": "Contacto"
@@ -104,85 +103,5 @@
   "EXPERIENCE_MONTHS": {
     "one": "{n} mes",
     "other": "{n} meses"
-  },
-  "AVAILABLE": "Disponible para proyectos",
-  "CTA": {
-    "PRIMARY": "Pide presupuesto",
-    "SECONDARY": "Ver servicios"
-  },
-  "SERVICES": {
-    "EYEBROW": "servicios",
-    "TITLE": "Precio cerrado, sin sorpresas",
-    "INTRO": "Para negocios de la provincia de Castellón y alrededores. Sabes lo que pagas y lo que recibes antes de empezar.",
-    "NOTE": "Precios sin IVA. El presupuesto final, por escrito y tras una primera reunión.",
-    "CTA": "Lo quiero",
-    "ITEMS": [
-      {
-        "ID": "web",
-        "TITLE": "Web o tienda online",
-        "PRICE": "desde 900 €",
-        "PERIOD": "",
-        "TEXT": "De la idea a publicada: diseño, textos, dominio, correo profesional y Google Business.",
-        "POINTS": [
-          "Web de hasta 5 páginas o tienda online (desde 1.800 €)",
-          "Rápida, adaptada al móvil y lista para Google",
-          "Te enseño a editarla tú"
-        ]
-      },
-      {
-        "ID": "ia",
-        "TITLE": "Automatización e IA",
-        "PRICE": "desde 600 €",
-        "PERIOD": "",
-        "TEXT": "Quito las tareas repetitivas: conecto tus herramientas y monto asistentes de IA que trabajan con tus datos.",
-        "POINTS": [
-          "Correo, hojas de cálculo, tienda y facturación conectados",
-          "Asistentes de IA con MCP, con permisos y control",
-          "Una cifra para medir el ahorro"
-        ]
-      },
-      {
-        "ID": "mantenimiento",
-        "TITLE": "Mantenimiento",
-        "PRICE": "49 €",
-        "PERIOD": "/mes",
-        "TEXT": "Tu web al día y vigilada, sin tener que acordarte de nada.",
-        "POINTS": [
-          "Actualizaciones, copias de seguridad y seguridad",
-          "Pequeños cambios incluidos cada mes",
-          "Informe mensual automático"
-        ]
-      },
-      {
-        "ID": "auditoria",
-        "TITLE": "Auditoría en remoto",
-        "PRICE": "350 €",
-        "PERIOD": "",
-        "TEXT": "Reviso tu web o tu sistema y te digo qué falla y qué arreglar primero.",
-        "POINTS": [
-          "Rendimiento, seguridad, SEO y accesibilidad",
-          "Informe con prioridades y presupuesto",
-          "En una semana, sin reuniones"
-        ]
-      }
-    ],
-    "HOW_TITLE": "Cómo trabajo",
-    "HOW": [
-      "Una reunión inicial, en persona en Castellón o por videollamada.",
-      "Presupuesto cerrado y por escrito, con fechas de entrega.",
-      "Pago por fases: 40 % al empezar, 40 % a mitad y 20 % a la entrega.",
-      "Seguimiento por correo y entregas; sin llamadas sorpresa."
-    ]
-  },
-  "FORM": {
-    "TITLE": "Cuéntame tu proyecto",
-    "NAME": "Tu nombre",
-    "BUSINESS": "Tu negocio (opcional)",
-    "SERVICE": "Qué necesitas",
-    "OTHER": "Otra cosa",
-    "MESSAGE": "Qué quieres conseguir",
-    "SUBMIT": "Enviar por correo",
-    "HINT": "Se abrirá tu programa de correo con el mensaje listo. Respondo en 2 o 3 días.",
-    "SUBJECT": "Proyecto desde cristiandavila.dev"
   }
 }
