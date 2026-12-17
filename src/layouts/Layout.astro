@@ -24,6 +24,29 @@ const lang = Astro.currentLocale ?? "en";
     <link rel="canonical" href={url} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    {
+      /* Portada en inglés: si el visitante no ha elegido idioma con el selector,
+         abre la versión del primer idioma de su navegador que tengamos (en o es). */
+      lang === "en" && (
+        <script is:inline>
+          {
+            let chosen = null;
+            try {
+              chosen = localStorage.getItem("lang");
+            } catch {
+              // Sin almacenamiento: se decide solo por el navegador.
+            }
+            if (!chosen) {
+              const langs = navigator.languages || [navigator.language || ""];
+              chosen = langs
+                .map((l) => l.slice(0, 2).toLowerCase())
+                .find((c) => c === "en" || c === "es");
+            }
+            if (chosen === "es") location.replace("/es/" + location.search + location.hash);
+          }
+        </script>
+      )
+    }
     <!-- Umami Cloud: only counts visits on the production domains, not localhost or Vercel previews -->
     <script
       is:inline

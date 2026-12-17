@@ -11,7 +11,21 @@ const other = isSpanish
   hreflang={other.lang}
   lang={other.lang}
   aria-label={other.name}
+  data-lang-switch
   class="capsule pointer-events-auto flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 font-mono text-sm font-extrabold transition hover:bg-ink hover:text-sand"
 >
   {other.code}
 </a>
+
+<script>
+  // Guarda la elección para que la portada no vuelva a redirigir según el navegador.
+  document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]").forEach((link) => {
+    link.addEventListener("click", () => {
+      try {
+        localStorage.setItem("lang", link.hreflang);
+      } catch {
+        // Sin almacenamiento (modo privado estricto): el enlace sigue funcionando.
+      }
+    });
+  });
+</script>
