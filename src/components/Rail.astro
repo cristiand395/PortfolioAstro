@@ -123,6 +123,19 @@ const last = labels.length - 1;
     [data-state="current"] .rail-label {
       display: block;
     }
+    /* En los extremos la etiqueta se alinea hacia dentro para no salirse de la pantalla. */
+    .rail-node:first-child {
+      translate: -15px 0;
+    }
+    .rail-node:first-child > * {
+      align-items: flex-start;
+    }
+    .rail-node:last-child {
+      translate: calc(-100% + 15px) 0;
+    }
+    .rail-node:last-child > * {
+      align-items: flex-end;
+    }
   }
 
   /* Banner: al cargar, la línea crece y los nodos aparecen uno a uno, como si se rellenara el riel. */

@@ -64,13 +64,13 @@
       "DATE": "Junio 2022 - Presente",
       "TITLE": "ERP Manager - Garsaco Import S.L.",
       "DESCRIPTIONS": [
-        "- Lidero el equipo de desarrollo: prioridades, revisión de código y formación del equipo.",
-        "- Diseño la arquitectura y las integraciones entre el ERP Odoo, las tiendas online y los procesos internos.",
-        "- Desarrollo y mantengo módulos de Odoo a medida para el día a día de la empresa.",
-        "- Monto pipelines de CI/CD para probar y desplegar de forma automática y segura.",
-        "- Creo servidores MCP para conectar agentes de IA con los sistemas de la empresa.",
-        "- Construyo tableros con los datos del negocio para la toma de decisiones.",
-        "- Hago auditorías de código y de seguridad antes de que los cambios lleguen a producción."
+        "Lidero el equipo de desarrollo: prioridades, revisión de código y formación del equipo.",
+        "Diseño la arquitectura y las integraciones entre el ERP Odoo, las tiendas online y los procesos internos.",
+        "Desarrollo y mantengo módulos de Odoo a medida para el día a día de la empresa.",
+        "Monto pipelines de CI/CD para probar y desplegar de forma automática y segura.",
+        "Creo servidores MCP para conectar agentes de IA con los sistemas de la empresa.",
+        "Construyo tableros con los datos del negocio para la toma de decisiones.",
+        "Hago auditorías de código y de seguridad antes de que los cambios lleguen a producción."
       ],
       "START": "2022-06"
     },
@@ -78,8 +78,8 @@
       "DATE": "Agosto 2021 - Mayo 2022",
       "TITLE": "Desarrollador Frontend - Freelance",
       "DESCRIPTIONS": [
-        "- Corregir problemas de interfaz de usuario de sitios web.",
-        "- Re-diseñar sitios web dependiendo de las necesidades del cliente."
+        "Corregir problemas de interfaz de usuario de sitios web.",
+        "Rediseñar sitios web dependiendo de las necesidades del cliente."
       ],
       "START": "2021-08",
       "END": "2022-05"
@@ -88,9 +88,9 @@
       "DATE": "Octubre 2020 - Julio 2021",
       "TITLE": "Desarrollador Frontend - Facturadito",
       "DESCRIPTIONS": [
-        "- Desarrollar desde cero un sistema de facturación integrado con el sistema tributario del país.",
-        "- Diseñar interfaces de usuario en Adobe XD.",
-        "- Especificar nuevas funcionalidades."
+        "Desarrollar desde cero un sistema de facturación integrado con el sistema tributario del país.",
+        "Diseñar interfaces de usuario en Adobe XD.",
+        "Especificar nuevas funcionalidades."
       ],
       "START": "2020-10",
       "END": "2021-07"

@@ -30,12 +30,27 @@ const { DATE, TITLE, DESCRIPTIONS, current = false, duration } = Astro.props;
   )}
 </p>
 <h3 class="my-1 text-xl font-black tracking-[-0.02em]">{TITLE}</h3>
-{DESCRIPTIONS.map((item) => (
-  <p class="mb-1 text-base text-pretty text-muted">{item}</p>
-))}
+<ul class="tasks text-base text-pretty text-muted">
+  {DESCRIPTIONS.map((item) => <li class="mb-1">{item}</li>)}
+</ul>
 
 <style>
   .point {
     inset-inline-start: -0.9rem;
+  }
+  /* Viñeta propia: un guion corto en el color del riel, alineado como el texto. */
+  .tasks li {
+    position: relative;
+    padding-inline-start: 1.1rem;
+  }
+  .tasks li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.75em;
+    width: 0.55rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-rail);
   }
 </style>
