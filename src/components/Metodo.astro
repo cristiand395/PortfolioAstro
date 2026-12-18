@@ -8,15 +8,20 @@ const steps = i18n.STEPS;
 <!-- El riel es el scroll: el riel se queda fijo, avanza paso a paso y la escena 3D cambia de forma. -->
 <section id="metodo" class="metodo relative">
   <div class="stage sticky top-0 h-svh overflow-hidden" data-stage>
-    <div class="absolute top-20 left-1/2 w-[min(44rem,calc(100%-3rem))] -translate-x-1/2 md:top-24">
-      <Rail labels={steps.map((s) => s.LABEL)} current={0} interactive label={i18n.MENU.METHOD} />
-    </div>
     <canvas
       class="scene absolute inset-x-0 top-40 h-[42%] w-full md:inset-y-0 md:top-0 md:right-0 md:left-auto md:h-full md:w-1/2"
       aria-hidden="true"></canvas>
   </div>
 
   <div class="pointer-events-none relative -mt-[100svh]">
+    <!-- El riel va en la capa del texto, fijo arriba: así el texto de cada paso pasa por debajo y no se mezcla con él. -->
+    <div class="sticky top-0 z-10 h-0">
+      <div class="rail-band pt-20 md:pt-24">
+        <div class="pointer-events-auto mx-auto w-[min(44rem,calc(100%-3rem))]">
+          <Rail labels={steps.map((s) => s.LABEL)} current={0} interactive label={i18n.MENU.METHOD} />
+        </div>
+      </div>
+    </div>
     {
       steps.map((step, i) => (
         <article
@@ -48,6 +53,10 @@ const steps = i18n.STEPS;
   .scene {
     view-transition-name: escena;
   }
+  /* El texto de cada paso sube por debajo del riel: una franja arena lo tapa limpio. */
+  .rail-band {
+    background: linear-gradient(var(--color-sand) 85%, transparent);
+  }
   @supports (animation-timeline: view()) {
     .paso > div {
       animation: paso-cross linear both;
@@ -76,8 +85,8 @@ const steps = i18n.STEPS;
   const section = document.getElementById("metodo");
   const stage = section?.querySelector<HTMLElement>("[data-stage]");
   const canvas = stage?.querySelector("canvas");
-  const nodes = [...(stage?.querySelectorAll<HTMLElement>(".rail-node") ?? [])];
-  const fill = stage?.querySelector<HTMLElement>(".rail-fill");
+  const nodes = [...(section?.querySelectorAll<HTMLElement>(".rail-node") ?? [])];
+  const fill = section?.querySelector<HTMLElement>(".rail-fill");
 
   const getProgress = () => {
     if (!section) return 0;

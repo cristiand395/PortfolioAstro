@@ -64,13 +64,13 @@
       "DATE": "June 2022 - Present",
       "TITLE": "ERP Manager - Garsaco Import S.L.",
       "DESCRIPTIONS": [
-        "- I lead the development team: priorities, code review and training.",
-        "- I design the architecture and integrations between the Odoo ERP, the online shops and internal processes.",
-        "- I build and maintain custom Odoo modules for the company's day-to-day work.",
-        "- I set up CI/CD pipelines to test and deploy automatically and safely.",
-        "- I build MCP servers to connect AI agents with the company's systems.",
-        "- I build dashboards on business data to support decision-making.",
-        "- I run code and security audits before changes reach production."
+        "I lead the development team: priorities, code review and training.",
+        "I design the architecture and integrations between the Odoo ERP, the online shops and internal processes.",
+        "I build and maintain custom Odoo modules for the company's day-to-day work.",
+        "I set up CI/CD pipelines to test and deploy automatically and safely.",
+        "I build MCP servers to connect AI agents with the company's systems.",
+        "I build dashboards on business data to support decision-making.",
+        "I run code and security audits before changes reach production."
       ],
       "START": "2022-06"
     },
@@ -78,8 +78,8 @@
       "DATE": "August 2021 - May 2022",
       "TITLE": "Frontend Developer - Freelance",
       "DESCRIPTIONS": [
-        "- Fixing UI/UX issues from websites.",
-        "- Redesign websites depend on the client needs."
+        "Fixing UI/UX issues from websites.",
+        "Redesign websites depend on the client needs."
       ],
       "START": "2021-08",
       "END": "2022-05"
@@ -88,9 +88,9 @@
       "DATE": "October 2020 - July 2021",
       "TITLE": "Frontend Developer - Facturadito",
       "DESCRIPTIONS": [
-        "- Develop from scratch an ERP integrated with tax system of the country.",
-        "- UI/UX designed on Adobe XD.",
-        "- Specify new features and functionalities."
+        "Develop from scratch an ERP integrated with tax system of the country.",
+        "UI/UX designed on Adobe XD.",
+        "Specify new features and functionalities."
       ],
       "START": "2020-10",
       "END": "2021-07"
