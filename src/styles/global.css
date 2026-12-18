@@ -48,9 +48,12 @@ h3 {
 }
 
 /* Cápsula opaca para lo que flota sobre el contenido (nombre, idioma): borde de tinta como las tarjetas. */
-.capsule {
-  background: var(--color-sand);
-  border: 2px solid var(--color-ink);
+/* En la capa components para que las utilidades (hover:bg-ink…) puedan cambiar el fondo. */
+@layer components {
+  .capsule {
+    background: var(--color-sand);
+    border: 2px solid var(--color-ink);
+  }
 }
 
 /* Al saltar desde el menú, la sección no queda escondida bajo la cabecera. */
