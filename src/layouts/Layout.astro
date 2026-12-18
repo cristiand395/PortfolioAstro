@@ -25,8 +25,9 @@ const lang = Astro.currentLocale ?? "en";
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     {
-      /* Portada en inglés: si el visitante no ha elegido idioma con el selector,
-         abre la versión del primer idioma de su navegador que tengamos (en o es). */
+      /* Portada en inglés: si el visitante no ha elegido idioma con el selector
+         y el español está entre los idiomas de su navegador (aunque no sea el primero,
+         como en un Chrome «en-US, en, es»), abre la versión en español. */
       lang === "en" && (
         <script is:inline>
           {
@@ -38,9 +39,7 @@ const lang = Astro.currentLocale ?? "en";
             }
             if (!chosen) {
               const langs = navigator.languages || [navigator.language || ""];
-              chosen = langs
-                .map((l) => l.slice(0, 2).toLowerCase())
-                .find((c) => c === "en" || c === "es");
+              chosen = langs.some((l) => l.slice(0, 2).toLowerCase() === "es") ? "es" : "en";
             }
             if (chosen === "es") location.replace("/es/" + location.search + location.hash);
           }
